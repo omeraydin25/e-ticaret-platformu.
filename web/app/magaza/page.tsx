@@ -8,7 +8,7 @@ import { IconBadgeCheck, IconCheck, IconClipboard, IconStore, IconUsers } from "
 export const metadata: Metadata = {
   title: "Mağaza aç — satıcı başvurusu",
   description:
-    "SHOPARA'da ücretsiz mağaza başvurusu yap. Başvurun incelenir, onaylanan mağazan ürünlerini sergilemeye başlar.",
+    "SHOPARA üzerinde ücretsiz mağazanı aç. Başvurun tamamlandığında mağazan otomatik aktif olur ve ürünlerini sergilemeye başlarsın.",
   alternates: { canonical: "/magaza" },
 };
 
