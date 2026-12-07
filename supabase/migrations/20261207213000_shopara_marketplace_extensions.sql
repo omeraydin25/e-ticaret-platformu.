@@ -24,7 +24,9 @@ as $$
   );
 $$;
 
-grant execute on function public.is_admin() to public;
+-- Yalnızca oturum açmış kullanıcılar çağırabilir (anon çağıramaz).
+revoke execute on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
 
 -- Rol alanı yalnızca bir yönetici tarafından değiştirilebilir.
 create or replace function public.protect_profile_role()
@@ -240,7 +242,26 @@ grant select on public.platform_settings to anon;
 grant insert, update, delete on public.categories to authenticated;
 
 -- ===========================================================================
--- 9) Varsayılan platform ayarları
+-- 9) Mağaza durumu koruması: platform yöneticisi başvuruyu inceleyebilir
+-- ===========================================================================
+-- Mevcut tetikleyici her oturumlu kullanıcının durum değiştirmesini engelliyordu;
+-- bu da yönetici onayını imkânsız kılıyordu. Koruma amacı (kendi kendine onay
+-- engeli) korunur, yalnızca is_admin() olan kullanıcı muaf tutulur.
+create or replace function public.prevent_store_status_self_approval()
+returns trigger
+language plpgsql
+set search_path to 'public'
+as $$
+begin
+  if auth.uid() is not null and new.status is distinct from old.status and not public.is_admin() then
+    raise exception 'Store status changes require platform review';
+  end if;
+  return new;
+end;
+$$;
+
+-- ===========================================================================
+-- 10) Varsayılan platform ayarları
 -- ===========================================================================
 insert into public.platform_settings(key, value) values
   ('announcement', null),
