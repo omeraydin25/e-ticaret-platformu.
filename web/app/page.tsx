@@ -75,11 +75,10 @@ export default async function HomePage() {
             <h1>
               Aradığın her şey,
               <br />
-              <em>onaylı mağazalarda.</em>
+              <em>kendi mağazalarında.</em>
             </h1>
             <p className="hero-lead">
-              Binlerce ürünü tek yerde keşfet, fiyatları ve stok bilgisini anında gör. Mağazasını
-              onaylatan satıcılarla güvenle buluş.
+              Mağazaları keşfet, ürünlerini kendi vitrinin üzerinden sergileyen satıcılarla buluş.
             </p>
             <div className="hero-actions">
               <Link href="#magazalar" className="btn btn-primary btn-lg">
@@ -119,7 +118,7 @@ export default async function HomePage() {
               </span>
             </span>
             <span className="hero-badge-float hb1">
-              <IconBadgeCheck size={16} /> Onaylı mağazalar
+              <IconBadgeCheck size={16} /> Aktif mağazalar
             </span>
             <span className="hero-badge-float hb2">
               <IconShieldCheck size={16} /> Güvenli hesap
@@ -287,7 +286,7 @@ export default async function HomePage() {
               <span className="trust-icon" aria-hidden="true">
                 <IconBadgeCheck size={22} />
               </span>
-              <strong>Onaylı mağaza modeli</strong>
+              <strong>Otomatik mağaza açılışı</strong>
               <p>
                 Mağaza oluşturma işlemi tamamlandığında mağazan otomatik aktif olur ve vitrinin yayına açılır.
               </p>
